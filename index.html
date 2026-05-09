@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEY - Knowledge Universe</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Canvas for Stars, Nebula, and Energy Waves -->
+    <canvas id="universe-canvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-layer">
+        <header>
+            <div class="logo">CODEY</div>
+            <div class="controls">
+                <select id="learning-mode" class="glow-btn">
+                    <option value="beginner" selected>Explain Like a Beginner</option>
+                    <option value="exam">Exam Writing Mode</option>
+                    <option value="interview">Interview Mode</option>
+                    <option value="engineering">Real-World Engineering Mode</option>
+                </select>
+                <input type="text" id="search-input" placeholder="Search concepts...">
+                <button id="btn-run-flow" class="glow-btn highlight">▶ Run Logic Flow</button>
+                <button id="toggle-gravity" class="glow-btn active">Gravity: ON</button>
+                <button id="scatter-btn" class="glow-btn">Scatter</button>
+                <button id="progress-map-btn" class="glow-btn highlight">Galaxy Map</button>
+                <button id="add-code-btn" class="glow-btn primary">Input Code</button>
+            </div>
+        </header>
+
+        <!-- Container for drifting knowledge blocks (world space) -->
+        <div id="world-container">
+            <div id="particles-container"></div>
+        </div>
+
+        <!-- Analysis Toast -->
+        <div id="analysis-toast" class="hidden">
+            <div class="toast-content glass-panel">
+                <h3 id="toast-title">Analysis Complete</h3>
+                <p id="toast-message">You provided a program.</p>
+                <button id="close-toast" class="glow-btn primary">Explore Universe</button>
+            </div>
+        </div>
+
+        <!-- Glassmorphism Side Panel -->
+        <div id="side-panel" class="hidden">
+            <button id="close-panel" class="close-btn">&times;</button>
+            <div class="panel-header">
+                <div class="category-badge" id="panel-category">Logic</div>
+                <h2 id="panel-title">Function Declaration</h2>
+                
+                <div class="learning-controls">
+                    <button id="btn-simpler" class="small-btn">Explain simpler</button>
+                    <button id="btn-analogy" class="small-btn">Real-life analogy</button>
+                    <button id="btn-rewrite" class="small-btn highlight">Show easier code</button>
+                </div>
+            </div>
+
+            <div class="panel-content">
+                <div class="code-preview" id="panel-code"></div>
+
+                <div id="rewritten-code-container" class="hidden">
+                    <h3>Simpler Alternative Code</h3>
+                    <div class="code-preview alt-code" id="panel-alt-code"></div>
+                </div>
+
+                <div class="info-section">
+                    <h3>1. What this code does</h3>
+                    <p id="panel-what">...</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>2. Why this line exists</h3>
+                    <p id="panel-why">...</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>3. When to use it</h3>
+                    <p id="panel-when">...</p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card warning">
+                        <h4>4. Why NOT to skip it</h4>
+                        <p id="panel-why-not">...</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>5. Where it belongs in projects</h4>
+                        <p id="panel-where">...</p>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card warning">
+                        <h4>6. What breaks without it</h4>
+                        <p id="panel-breaks">...</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>7. Common Mistakes</h4>
+                        <ul id="panel-mistakes"></ul>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>8. Interview Importance</h4>
+                        <p id="panel-interview">...</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>9. Exam-Writing Tips</h4>
+                        <p id="panel-exam">...</p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>10. Real-World Purpose</h3>
+                    <p id="panel-purpose">...</p>
+                </div>
+                
+                <!-- Progression Controls -->
+                <div class="progression-controls">
+                    <button id="btn-understood" class="action-btn success-btn">✅ Understood</button>
+                    <button id="btn-practice" class="action-btn challenge-btn">🧠 Practice Similar Problem</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Modal -->
+        <div id="input-modal" class="hidden">
+            <div class="modal-content glass-panel">
+                <h2>Enter Code or Concept</h2>
+                <textarea id="code-input" placeholder="Paste code, pseudocode, or theory here..."></textarea>
+                <div class="modal-actions">
+                    <button id="cancel-input" class="glow-btn">Cancel</button>
+                    <button id="submit-input" class="glow-btn primary">Generate Knowledge Universe</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Execution Input Modal -->
+        <div id="execution-input-modal" class="hidden">
+            <div class="modal-content glass-panel">
+                <h2>Input Required</h2>
+                <p id="execution-input-prompt">Your code requires an input value to execute.</p>
+                <input type="text" id="execution-input-value" class="glow-input" placeholder="e.g. 121, hello...">
+                <div class="modal-actions">
+                    <button id="cancel-execution" class="glow-btn">Cancel</button>
+                    <button id="submit-execution" class="glow-btn primary">Start Execution</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flowchart Overlay -->
+        <div id="flowchart-container" class="hidden">
+            <div class="flowchart-header">
+                <h2>Logic Flowchart</h2>
+                <button id="close-flowchart" class="close-btn-small">&times;</button>
+            </div>
+            <div id="flowchart-nodes" class="flowchart-body">
+                <!-- Nodes generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Terminal Output Console -->
+        <div id="terminal-console" class="glass-panel hidden">
+            <div class="terminal-header">
+                <span class="terminal-title">Expected Output</span>
+                <button id="close-terminal" class="close-btn-small">&times;</button>
+            </div>
+            <div class="terminal-body">
+                <p id="terminal-output-text">Awaiting execution...</p>
+                <span class="cursor-blink">_</span>
+            </div>
+        </div>
+
+        <!-- Micro-Explanation Panel -->
+        <div id="micro-panel" class="hidden">
+            <button id="close-micro-panel" class="close-btn-small">&times;</button>
+            <div class="micro-header">
+                <h3 id="micro-title">Symbol Analysis</h3>
+            </div>
+            <div class="micro-content">
+                <div class="micro-section">
+                    <h4>What it does</h4>
+                    <p id="micro-what">...</p>
+                </div>
+                <div class="micro-section">
+                    <h4>Why it exists</h4>
+                    <p id="micro-why">...</p>
+                </div>
+                <div class="micro-section">
+                    <h4>When to use</h4>
+                    <p id="micro-when">...</p>
+                </div>
+                <div class="micro-section warning">
+                    <h4>Common Beginner Confusion</h4>
+                    <p id="micro-confusion">...</p>
+                </div>
+                <div class="micro-section">
+                    <h4>Simple Analogy</h4>
+                    <p id="micro-analogy">...</p>
+                </div>
+                <div class="micro-section">
+                    <h4>Real Example</h4>
+                    <code id="micro-example" class="alt-code">...</code>
+                </div>
+                
+                <div class="micro-actions">
+                    <button id="btn-micro-practice" class="glow-btn highlight">🧪 Mini Practice</button>
+                </div>
+                <div id="micro-practice-container" class="hidden">
+                    <p id="micro-practice-q">...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Slide-up Panel for Practice -->
+        <div id="bottom-panel" class="hidden">
+            <button id="close-bottom-panel" class="close-btn">&times;</button>
+            <div class="bottom-panel-content">
+                <h2 id="practice-title">Practice Similar Problem</h2>
+                <p id="practice-intro">Try writing this yourself first!</p>
+                <div class="practice-workspace">
+                    <div class="practice-left">
+                        <div class="code-preview" id="practice-problem">...</div>
+                        <div id="practice-hints" class="hidden">
+                            <h4>Hint:</h4>
+                            <p id="practice-hint-text">...</p>
+                        </div>
+                    </div>
+                    <div class="practice-right hidden" id="practice-solution-container">
+                        <h4>Guided Solution:</h4>
+                        <div class="code-preview alt-code" id="practice-solution">...</div>
+                    </div>
+                </div>
+                <div class="modal-actions practice-actions">
+                    <button id="btn-practice-hint" class="glow-btn highlight">Take a Hint</button>
+                    <button id="btn-practice-solution" class="glow-btn primary">Reveal Solution</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Galaxy Progress Map Screen -->
+        <div id="progress-screen" class="hidden">
+            <div class="progress-screen-header">
+                <h2>Galaxy Progress Map</h2>
+                <button id="close-progress" class="glow-btn">Return to Workspace</button>
+            </div>
+            <div class="progress-screen-content">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h3>Concepts Understood</h3>
+                        <div class="stat-number" id="stat-understood">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Practice Problems Attempted</h3>
+                        <div class="stat-number" id="stat-practiced">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Learning Streak</h3>
+                        <div class="stat-number" id="stat-streak">0 Days</div>
+                    </div>
+                </div>
+                <div class="mastery-constellations">
+                    <!-- Future feature: constellations of mastered topics -->
+                    <p class="text-muted text-center">Your mastery constellations will appear here as you explore.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
